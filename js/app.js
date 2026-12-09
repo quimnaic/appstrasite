@@ -437,7 +437,7 @@ function initSupportAgentLive() {
       ? `<div class="sales-handoff-box">
            <div class="sales-handoff-text">
              <strong>¿Le gustaría este mismo agente vendiendo 24/7 en su negocio y WhatsApp?</strong>
-             Lo conectamos a su catálogo, precios y agenda real.
+             Lo conecto a su catálogo, precios y agenda real.
            </div>
            <button type="button" class="ink-btn ink-btn--brass" style="min-height:40px;padding:0.55rem 0.95rem;font-size:0.72rem;"
              onclick="window.goToContactWithSummary('chatbots')">
@@ -597,7 +597,7 @@ const PILLARS_DATA = {
     code: 'PILAR 01 / AGENTES AUTÓNOMOS',
     title: 'Chatbots & Agentes de IA con RAG Corporativo',
     tagline: 'Del bot que repite "marque 1 o 2" al agente que lee su documentación y ejecuta tareas reales.',
-    description: 'Desplegamos agentes de IA fundamentados en arquitectura RAG conectados a SharePoint, Confluence, Jira, WhatsApp y Telegram. Responden con citas verificables y resuelven hasta el 85% de solicitudes Nivel 1 en segundos.',
+    description: 'Implemento agentes de IA fundamentados en arquitectura RAG conectados a SharePoint, Confluence, Jira, WhatsApp y Telegram. Responden con citas verificables y resuelven hasta el 85% de solicitudes Nivel 1 en segundos.',
     tradicional: {
       title: 'Chatbots Tradicionales',
       points: [
@@ -622,7 +622,7 @@ const PILLARS_DATA = {
     code: 'PILAR 02 / GESTIÓN DE SERVICIOS TI',
     title: 'Automatización ITSM & Mesas de Ayuda Ágiles',
     tagline: 'Triaje inmediato, playbooks automáticos y cumplimiento estricto de SLAs bajo ITIL v4.',
-    description: 'Modernizamos mesas de servicio sobre Jira Service Management, ServiceNow y Zendesk. Automatizamos clasificación por impacto/urgencia, enrutamiento inteligente y remediación de incidencias estándar.',
+    description: 'Modernizo mesas de servicio sobre Jira Service Management, ServiceNow y Zendesk. Automatizo clasificación por impacto/urgencia, enrutamiento inteligente y remediación de incidencias estándar.',
     tradicional: {
       title: 'Mesas Humanas Tradicionales',
       points: [
