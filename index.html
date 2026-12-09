@@ -1,847 +1,595 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuimbAI | Automatización, Chatbots e Inteligencia de Datos</title>
-  <meta name="description" content="En QuimbAI transformamos tus datos y procesos mediante automatización inteligente, chatbots de IA y tableros analíticos en tiempo real." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuimbAI — Agentes IA, Automatización (ITSM, ITAM) y Datos</title>
+  <meta name="description"
+    content="Ingeniería de Agentes de IA con RAG corporativo, automatización ITSM, auditoría ITAM y analítica operativa para empresas.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <!-- Editorial Typography: Instrument Serif + Space Grotesk + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary-blue: #0047AB;
-      --primary-blue-dark: #003380;
-      --accent-gold: #D4AF37;
-      --accent-gold-hover: #B89327;
-      --dark-navy: #0A1128;
-      --bg-light: #F8FAFC;
-      --white: #FFFFFF;
-      --text-main: #1E293B;
-      --text-muted: #64748B;
-      --border-color: #E2E8F0;
-      --shadow-sm: 0 4px 6px -1px rgba(10, 17, 40, 0.05);
-      --shadow-lg: 0 20px 25px -5px rgba(10, 17, 40, 0.08), 0 8px 10px -6px rgba(10, 17, 40, 0.04);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background-color: var(--white);
-    }
-
-    /* Top Bar */
-    .top-bar {
-      background-color: var(--dark-navy);
-      color: #CBD5E1;
-      font-size: 0.8rem;
-      padding: 0.5rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .top-bar span strong {
-      color: var(--accent-gold);
-    }
-
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: -0.03em;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .logo .quimb {
-      color: var(--primary-blue);
-    }
-
-    .logo .ai {
-      color: var(--accent-gold);
-      position: relative;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary-blue);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      border: none;
-    }
-
-    .btn-primary {
-      background-color: var(--primary-blue);
-      color: var(--white);
-      box-shadow: 0 4px 14px rgba(0, 71, 171, 0.25);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-blue-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-gold-outline {
-      background-color: transparent;
-      color: var(--dark-navy);
-      border: 2px solid var(--accent-gold);
-    }
-
-    .btn-gold-outline:hover {
-      background-color: var(--accent-gold);
-      color: var(--dark-navy);
-      transform: translateY(-2px);
-    }
-
-    .btn-gold {
-      background-color: var(--accent-gold);
-      color: var(--dark-navy);
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
-    }
-
-    .btn-gold:hover {
-      background-color: var(--accent-gold-hover);
-      transform: translateY(-2px);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 5.5rem 5% 5rem;
-      background: radial-gradient(circle at top right, rgba(0, 71, 171, 0.06), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.08), transparent 45%);
-      text-align: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: rgba(0, 71, 171, 0.08);
-      color: var(--primary-blue);
-      padding: 0.45rem 1rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(0, 71, 171, 0.15);
-    }
-
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.3rem, 5vw, 3.8rem);
-      line-height: 1.12;
-      color: var(--dark-navy);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero h1 span {
-      color: var(--primary-blue);
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* Ecosistema Section */
-    .ecosystem {
-      background-color: var(--bg-light);
-      padding: 5.5rem 5%;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .ecosystem-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .tag-gold {
-      display: inline-block;
-      background: rgba(212, 175, 55, 0.15);
-      color: #8A6D14;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-    }
-
-    .ecosystem-content h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.3rem;
-      color: var(--dark-navy);
-      line-height: 1.2;
-      margin-bottom: 1.2rem;
-    }
-
-    .ecosystem-content p {
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 1.8rem;
-      font-size: 1.05rem;
-    }
-
-    .check-list {
-      list-style: none;
-      margin-bottom: 2.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      font-size: 0.98rem;
-      line-height: 1.5;
-    }
-
-    .check-icon {
-      color: var(--primary-blue);
-      background: rgba(0, 71, 171, 0.1);
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Dashboard Card */
-    .impact-card {
-      background: var(--dark-navy);
-      color: var(--white);
-      border-radius: 16px;
-      padding: 2.5rem;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .impact-card::before {
-      content: "";
-      position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), transparent 70%);
-    }
-
-    .impact-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 1rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .impact-header h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #E2E8F0;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      color: var(--accent-gold);
-      font-weight: 600;
-    }
-
-    .status-dot::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      background-color: #10B981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10B981;
-    }
-
-    .metric-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .metric-box:last-child {
-      margin-bottom: 0;
-    }
-
-    .metric-label {
-      font-size: 0.85rem;
-      color: #94A3B8;
-      margin-bottom: 0.35rem;
-    }
-
-    .metric-value {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .metric-value span {
-      color: var(--accent-gold);
-    }
-
-    /* Services Section */
-    .services {
-      padding: 6rem 5%;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 4rem;
-    }
-
-    .section-header span {
-      color: var(--primary-blue);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .section-header h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.4rem;
-      color: var(--dark-navy);
-      margin: 0.6rem 0 1rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 2.2rem;
-      transition: all 0.3s ease;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--primary-blue);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: rgba(0, 71, 171, 0.08);
-      color: var(--primary-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .service-card:nth-child(2) .service-icon {
-      background: rgba(212, 175, 55, 0.15);
-      color: #9A7B1C;
-    }
-
-    .service-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      line-height: 1.65;
-      font-size: 0.96rem;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .tech-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      background: var(--bg-light);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-    }
-
-    /* Contact Section */
-    .contact {
-      background: var(--dark-navy);
-      color: var(--white);
-      padding: 6rem 5%;
-    }
-
-    .contact-wrapper {
-      max-width: 760px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 3rem;
-    }
-
-    .contact-wrapper h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.1rem;
-      text-align: center;
-      margin-bottom: 0.8rem;
-    }
-
-    .contact-wrapper > p {
-      text-align: center;
-      color: #94A3B8;
-      margin-bottom: 2.2rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group label {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #CBD5E1;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(10, 17, 40, 0.8);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent-gold);
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 1rem;
-      font-size: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    /* Footer */
-    footer {
-      background: #060B19;
-      color: #94A3B8;
-      text-align: center;
-      padding: 2.5rem 5%;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
-    }
-
-    footer .logo {
-      margin-bottom: 0.8rem;
-      font-size: 1.5rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .ecosystem-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      nav a:not(.btn) {
-        display: none;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .contact-wrapper {
-        padding: 2rem 1.5rem;
-      }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Lightweight Motion & Icons (Pinned CDN) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Kinetic Editorial Design System -->
+  <link rel="stylesheet" href="css/styles.css?v=20261209b">
 </head>
+
 <body>
+  <!-- Thin Architectural Scroll Gauge -->
+  <div class="scroll-gauge" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <span>Ingeniería en <strong>Automatización</strong>, <strong>Chatbots IA</strong> y <strong>Analítica de Datos</strong></span>
-    <span>Colombia / Global • Soporte Especializado</span>
-  </div>
+  <!-- =================================================================
+       TOP EDITORIAL MASTHEAD
+       ================================================================= -->
+  <header id="main-header" class="masthead">
+    <div class="editorial-frame masthead-inner">
+      <div class="masthead-left">
+        <a href="#portada" class="brand-mark" aria-label="QuimbAI Portada">
+          <img src="assets/logo-transparent.png" alt="QuimbAI" class="brand-logo-img">
+        </a>
+        <span class="masthead-issue desktop-only">ED. 2026 · BOGOTÁ</span>
+      </div>
 
-  <!-- Navbar -->
-  <header>
-<a href="#" class="logo" aria-label="QuimbAI Inicio">
-  <svg width="165" height="42" viewBox="0 0 380 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Degradado dorado metálico idéntico al diseño -->
-      <linearGradient id="goldGrad" x1="255" y1="15" x2="365" y2="80" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#E5C158"/>
-        <stop offset="50%" stop-color="#D4AF37"/>
-        <stop offset="100%" stop-color="#B58E22"/>
-      </linearGradient>
-    </defs>
+      <nav class="masthead-nav desktop-only" aria-label="Índice editorial">
+        <a href="#laboratorio" class="nav-index-link">
+          <span class="nav-num">01</span>
+          <span>Laboratorio IA</span>
+        </a>
+        <a href="#arquitectura" class="nav-index-link">
+          <span class="nav-num">02</span>
+          <span>Cinco Pilares</span>
+        </a>
+        <a href="#capitulos" class="nav-index-link">
+          <span class="nav-num">03</span>
+          <span>Metodología</span>
+        </a>
+        <a href="#contacto" class="nav-index-link">
+          <span class="nav-num">04</span>
+          <span>Diagnóstico</span>
+        </a>
+      </nav>
 
-    <!-- Letra Q geométrica -->
-    <path d="M44 16H64C76.1503 16 86 25.8497 86 38V54C86 66.1503 76.1503 76 64 76H44C31.8497 76 22 66.1503 22 54V38C22 25.8497 31.8497 16 44 16Z" stroke="#0044BB" stroke-width="9.5"/>
-    <path d="M62 63L84 84" stroke="#0044BB" stroke-width="9.5" stroke-linecap="round"/>
+      <div class="masthead-right">
+        <span class="masthead-clock desktop-only" id="live-clock" aria-label="Hora local Bogotá">COT —:--</span>
+        <a href="#contacto" class="ink-btn ink-btn--cobalt desktop-only">
+          <span>Agendar Diagnóstico</span>
+          <i data-lucide="arrow-up-right" class="icon-xs"></i>
+        </a>
+        <button id="mobile-toggle" class="mobile-trigger mobile-only" aria-label="Abrir índice" aria-expanded="false">
+          <i data-lucide="menu" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
 
-    <!-- Letra u -->
-    <path d="M103 34V58C103 67.9411 111.059 76 121 76H126C135.941 76 144 67.9411 144 58V34" stroke="#0044BB" stroke-width="9" stroke-linecap="round"/>
-
-    <!-- Letra i -->
-    <circle cx="163" cy="18" r="5.5" fill="#0044BB"/>
-    <path d="M163 34V76" stroke="#0044BB" stroke-width="9" stroke-linecap="round"/>
-
-    <!-- Letra m -->
-    <path d="M183 76V48C183 40.268 189.268 34 197 34H201C208.732 34 215 40.268 215 48V76M215 48C215 40.268 221.268 34 229 34H233C240.732 34 247 40.268 247 48V76" stroke="#0044BB" stroke-width="9" stroke-linecap="round"/>
-
-    <!-- Letra b -->
-    <path d="M266 15V76M266 48C266 40.268 272.268 34 280 34H290C298.837 34 306 41.1634 306 50V60C306 68.8366 298.837 76 290 76H266" stroke="#0044BB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- AI Dorado con trazo continuo entrelazado -->
-    <path d="M312 76L334 18C335.5 14 341 14 342.5 18L364 76" stroke="url(#goldGrad)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Trazo conector curvo desde la A hacia la I -->
-    <path d="M316 58C332 58 348 53 368 41" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round"/>
-    <!-- Letra I -->
-    <path d="M373 16V76" stroke="url(#goldGrad)" stroke-width="9.5" stroke-linecap="round"/>
-  </svg>
-</a>
-    <nav>
-      <a href="#ecosistema">Ecosistema IA</a>
-      <a href="#servicios">Soluciones</a>
-      <a href="#contacto">Contacto</a>
-      <a href="#contacto" class="btn btn-primary">Agendar Diagnóstico</a>
-    </nav>
+    <!-- Mobile Editorial Index Drawer -->
+    <div id="mobile-menu" class="mobile-sheet" aria-hidden="true">
+      <div class="mobile-sheet-inner">
+        <a href="#laboratorio" class="sheet-link"><span class="sheet-num">01</span> Laboratorio IA en Vivo</a>
+        <a href="#arquitectura" class="sheet-link"><span class="sheet-num">02</span> Cinco Pilares Core</a>
+        <a href="#capitulos" class="sheet-link"><span class="sheet-num">03</span> Metodología 4 Capítulos</a>
+        <a href="#contacto" class="sheet-link"><span class="sheet-num">04</span> Solicitar Diagnóstico</a>
+        <a href="#contacto" class="ink-btn ink-btn--cobalt ink-btn--full">Agendar Demo Personalizada</a>
+      </div>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="badge">⚡ Automatización • Chatbots Inteligentes • Analítica Avanzada</div>
-    <h1>Transforma tus datos y procesos con <span>Automatización y Chatbots de IA</span></h1>
-    <p>En <strong>QuimbAI</strong> eliminamos las tareas operativas repetitivas, desplegamos asistentes virtuales inteligentes disponibles 24/7 y convertimos tus datos en tableros de decisión en tiempo real.</p>
-    <div class="hero-actions">
-      <a href="#servicios" class="btn btn-primary">Explorar Soluciones</a>
-      <a href="#contacto" class="btn btn-gold-outline">Cotizar Proyecto</a>
-    </div>
-  </section>
-
-  <!-- Ecosistema Integral -->
-  <section id="ecosistema" class="ecosystem">
-    <div class="container ecosystem-grid">
-      <div class="ecosystem-content">
-        <span class="tag-gold">⭐ Ecosistema Integral QuimbAI</span>
-        <h2>De la captura de datos a la decisión ejecutiva, todo en piloto automático</h2>
-        <p>No instalamos herramientas aisladas; conectamos toda tu operación. Un chatbot atiende y captura información de tus clientes, un flujo automatizado la procesa y registra en tus bases de datos, y Power BI te muestra los resultados al instante.</p>
-        
-        <ul class="check-list">
-          <li>
-            <span class="check-icon">✓</span>
-            <div><strong>Cero digitación manual:</strong> Conexión directa entre WhatsApp, Telegram, tus bases de datos y tu ERP o CRM.</div>
-          </li>
-          <li>
-            <span class="check-icon">✓</span>
-            <div><strong>Atención y operación 24/7:</strong> Chatbots entrenados con la información real de tu negocio (RAG) que resuelven, agendan y venden sin pausas.</div>
-          </li>
-          <li>
-            <span class="check-icon">✓</span>
-            <div><strong>Visibilidad total del negocio:</strong> Indicadores clave (KPIs) actualizados automáticamente para tomar decisiones basadas en datos reales.</div>
-          </li>
-        </ul>
-
-        <a href="#contacto" class="btn btn-primary">Solicitar demo personalizada</a>
-      </div>
-
-      <!-- Panel Visual -->
-      <div class="impact-card">
-        <div class="impact-header">
-          <h3>Panel de Impacto Operativo</h3>
-          <span class="status-dot">Sistema Activo 24/7</span>
+  <main>
+    <!-- =================================================================
+         SECTION 1: ASYMMETRIC EDITORIAL COVER (HERO)
+         ================================================================= -->
+    <section id="portada" class="cover-section">
+      <div class="editorial-frame">
+        <!-- Top Folio Bar -->
+        <div class="cover-folio">
+          <span class="folio-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            AGENTE GEMINI ACTIVO EN SANDBOX
+          </span>
         </div>
+        <div class="hairline draw-rule" aria-hidden="true"></div>
 
-        <div class="metric-box">
-          <div class="metric-label">Tiempo de respuesta al cliente</div>
-          <div class="metric-value">&lt; 5 seg <span>(24/7)</span></div>
-        </div>
-
-        <div class="metric-box">
-          <div class="metric-label">Reducción de carga operativa manual</div>
-          <div class="metric-value">+85% <span>Automatizado</span></div>
-        </div>
-
-        <div class="metric-box">
-          <div class="metric-label">Actualización de reportes y KPIs</div>
-          <div class="metric-value">Tiempo Real <span>Power BI</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 Pilares de Servicio -->
-  <section id="servicios" class="services">
-    <div class="container">
-      <div class="section-header">
-        <span>Nuestras Especialidades</span>
-        <h2>Soluciones de Ingeniería e Inteligencia Artificial</h2>
-        <p>Arquitectura tecnológica diseñada para escalar tu operación sin multiplicar tus costos administrativos.</p>
-      </div>
-
-      <div class="services-grid">
-        <!-- Pilar 1 -->
-        <div class="service-card">
-          <div class="service-icon">⚡</div>
-          <h3>Automatización de Procesos</h3>
-          <p>Conectamos tus aplicaciones, hojas de cálculo, correos y sistemas empresariales mediante flujos automatizados y APIs. Eliminamos cuellos de botella, conciliaciones manuales y envíos repetitivos.</p>
-          <div class="tech-pills">
-            <span class="pill">n8n / Webhooks</span>
-            <span class="pill">Integración APIs</span>
-            <span class="pill">Flujos ERP / CRM</span>
+        <!-- Asymmetric 12-Col Split: 9-Col Monumental Headline + 3-Col Margin Note -->
+        <div class="cover-grid">
+          <div class="cover-headline-col">
+            <h1 class="cover-headline" id="hero-headline">
+              <span class="line-mask"><span class="line-inner">Operaciones que</span></span>
+              <span class="line-mask"><span class="line-inner">se resuelven <em
+                    class="serif-accent">solas,</em></span></span>
+              <span class="line-mask"><span class="line-inner">sin burocracia ni espera.</span></span>
+            </h1>
           </div>
+
+          <aside class="cover-margin-note" id="hero-margin-note">
+            <p class="margin-copy">
+              Construimos agentes de IA con conexión real. Sin
+              hype, sin cajas negras y con trazabilidad auditable desde el día uno.
+            </p>
+            <dl class="margin-specs">
+              <div>
+                <dt>RESPUESTA N1</dt>
+                <dd>&lt; 5 seg</dd>
+              </div>
+              <div>
+                <dt>MTTR</dt>
+                <dd>-85%</dd>
+              </div>
+              <div>
+                <dt>DESPLIEGUE</dt>
+                <dd>Cloud / On-Prem</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
-        <!-- Pilar 2 -->
-        <div class="service-card">
-          <div class="service-icon">🤖</div>
-          <h3>Chatbots & Agentes de IA</h3>
-          <p>Diseñamos asistentes conversacionales inteligentes para WhatsApp, Telegram y Web. Entienden lenguaje natural, consultan tus documentos internos (RAG), agendan citas y gestionan solicitudes.</p>
-          <div class="tech-pills">
-            <span class="pill">WhatsApp API</span>
-            <span class="pill">Telegram Bots</span>
-            <span class="pill">LLMs & RAG</span>
+        <div class="hairline draw-rule" aria-hidden="true"></div>
+
+        <!-- Bottom Architectural Action Ledger -->
+        <div class="cover-ledger">
+          <div class="ledger-cell ledger-cell--lead">
+            <p class="ledger-text">
+              En lugar de prometerlo en diapositivas, <strong>pruébelo abajo en tiempo real</strong> contra nuestro
+              agente empresarial conectado a un entorno sandbox.
+            </p>
           </div>
-        </div>
-
-        <!-- Pilar 3 -->
-        <div class="service-card">
-          <div class="service-icon">📊</div>
-          <h3>Análisis de Datos & BI</h3>
-          <p>Estructuramos tus bases de datos, automatizamos la extracción y limpieza de información (ETL) y creamos tableros interactivos en Power BI para controlar ventas, costos y eficiencia.</p>
-          <div class="tech-pills">
-            <span class="pill">Power BI</span>
-            <span class="pill">SQL Server / PostgreSQL</span>
-            <span class="pill">Procesos ETL</span>
+          <div class="ledger-cell ledger-cell--actions">
+            <a href="#laboratorio" class="ink-btn ink-btn--solid">
+              <span>Abrir Laboratorio IA</span>
+              <i data-lucide="arrow-down-right" class="icon-sm"></i>
+            </a>
+            <a href="#arquitectura" class="ink-btn ink-btn--outline">
+              <span>Ver los 5 Pilares</span>
+            </a>
+          </div>
+          <div class="ledger-cell ledger-cell--meta">
+            <span class="mono-kicker">ESTÁNDARES</span>
+            <span class="ledger-standards">ITIL v4 · ISO 27001 Ready · RAG Verificable</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Formulario de Contacto -->
-  <section id="contacto" class="contact">
-    <div class="contact-wrapper">
-      <h2>¿Qué proceso quieres automatizar hoy?</h2>
-      <p>Completa los datos y conversemos directamente por WhatsApp para diseñar tu solución.</p>
+    <!-- =================================================================
+         SECTION 2: SCROLL-SCRUBBED KINETIC TYPOGRAPHY BAND
+         ================================================================= -->
+    <section class="kinetic-band" aria-label="Capacidades operativas">
+      <div class="kinetic-track-wrap">
+        <div class="kinetic-row kinetic-row--left" id="kinetic-row-1">
+          <span>AGENTES RAG CORPORATIVOS</span>
+          <span class="kinetic-sep">/</span>
+          <span class="serif-italic">cero alucinaciones</span>
+          <span class="kinetic-sep">/</span>
+          <span>AUTOMATIZACIÓN ITSM</span>
+          <span class="kinetic-sep">/</span>
+          <span class="serif-italic">triaje en segundos</span>
+          <span class="kinetic-sep">/</span>
+          <span>AUDITORÍA ITAM</span>
+          <span class="kinetic-sep">/</span>
+        </div>
+        <div class="kinetic-row kinetic-row--right" id="kinetic-row-2">
+          <span class="serif-italic">Microsoft Entra ID</span>
+          <span class="kinetic-sep">·</span>
+          <span>JIRA &amp; SERVICENOW</span>
+          <span class="kinetic-sep">·</span>
+          <span class="serif-italic">SharePoint &amp; Confluence</span>
+          <span class="kinetic-sep">·</span>
+          <span>POWER BI EN VIVO</span>
+          <span class="kinetic-sep">·</span>
+          <span class="serif-italic">Telegram &amp; WhatsApp</span>
+          <span class="kinetic-sep">·</span>
+        </div>
+      </div>
+    </section>
 
-      <form id="whatsappForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="nombre">Nombre o Empresa</label>
-            <input type="text" id="nombre" placeholder="Ej. Carlos Pérez / Empresa S.A.S" required />
+    <!-- =================================================================
+         SECTION 3: END-USER PRODUCT DEMO — LIVE SALES CHATBOT (4 MESSAGES)
+         ================================================================= -->
+    <section id="laboratorio" class="editorial-section">
+      <div class="editorial-frame">
+        <div class="section-folio">
+          <span class="folio-num">01</span>
+          <div class="folio-heading-block">
+            <h2 class="section-headline clip-heading">
+              Así atiende un agente QuimbAI a sus <em class="serif-accent">clientes.</em>
+            </h2>
           </div>
-          <div class="form-group">
-            <label for="correo">Correo Electrónico</label>
-            <input type="email" id="correo" placeholder="correo@tuempresa.com" required />
+          <p class="folio-aside">
+            Pruébelo como si fuera un comprador real en <strong>Kova Store</strong> (tienda demo de tecnología). Elija
+            una opción rápida o escriba libremente hasta <strong>4 mensajes en vivo</strong>.
+          </p>
+        </div>
+
+        <div class="hairline draw-rule-scroll" aria-hidden="true"></div>
+
+        <!-- Centered Clean End-User Chat Product Window -->
+        <div class="product-demo-stage">
+          <div class="sales-chat-window">
+            <!-- Chat Header -->
+            <div class="sales-chat-header">
+              <div class="sales-agent-id">
+                <div class="sales-avatar">
+                  <span>S</span>
+                  <span class="sales-online-dot" aria-hidden="true"></span>
+                </div>
+                <div>
+                  <div class="sales-agent-name">Sofía · Asesora de Ventas IA</div>
+                  <div class="sales-agent-biz">Kova Store (Negocio Demo QuimbAI) · Responde 24/7</div>
+                </div>
+              </div>
+              <div class="sales-header-right">
+                <span class="sales-demo-pill" id="chat-quota-pill">4 / 4 MENSAJES</span>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="sales-chat-stream" id="chat-stream" data-lenis-prevent aria-live="polite">
+              <!-- Initial Welcome Bubble + Quick Options -->
+              <div class="chat-row chat-row--bot">
+                <div class="chat-msg chat-msg--bot">
+                  <p>¡Hola! Soy <strong>Sofía</strong>, el agente de ventas de <strong>Kova Store</strong> (demo creada
+                    por QuimbAI). ¿En qué puedo ayudarte hoy?</p>
+                  <p class="chat-welcome-sub">Puedes elegir una opción rápida o escribirme directamente lo que buscas:
+                  </p>
+
+                  <div class="chat-quick-options" id="chat-quick-options">
+                    <button type="button" class="quick-opt-btn"
+                      onclick="submitSalesPrompt('Hola, quiero ver el catálogo de productos y precios')">
+                      <i data-lucide="package" class="icon-xs"></i>
+                      <span>Ver catálogo y precios</span>
+                    </button>
+                    <button type="button" class="quick-opt-btn"
+                      onclick="submitSalesPrompt('¿Cuánto cuesta y cuánto tarda el envío a mi ciudad?')">
+                      <i data-lucide="truck" class="icon-xs"></i>
+                      <span>Costos y tiempos de envío</span>
+                    </button>
+                    <button type="button" class="quick-opt-btn"
+                      onclick="submitSalesPrompt('Quiero cotizar 2 audífonos ANC Pro para envío a Medellín')">
+                      <i data-lucide="shopping-bag" class="icon-xs"></i>
+                      <span>Cotizar o hacer un pedido</span>
+                    </button>
+                    <button type="button" class="quick-opt-btn"
+                      onclick="submitSalesPrompt('¿Qué medios de pago aceptan y qué garantía tienen?')">
+                      <i data-lucide="shield-check" class="icon-xs"></i>
+                      <span>Garantía y medios de pago</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Typing Indicator -->
+              <div class="sales-typing" id="typing-box">
+                <span class="typing-dots-ed" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Sofía está escribiendo...</span>
+              </div>
+            </div>
+
+            <!-- Free Text Input Bar -->
+            <form class="sales-chat-form" id="agent-chat-form" onsubmit="event.preventDefault(); submitSalesPrompt();">
+              <div class="sales-input-wrap">
+                <input type="text" id="agent-user-input" class="sales-input" maxlength="280"
+                  placeholder="Escriba aquí como un cliente (ej. ¿tienen smartwatch disponible?)" autocomplete="off">
+                <span class="sales-char-count" id="char-counter">0/280</span>
+              </div>
+              <button type="submit" id="agent-send-btn" class="ink-btn ink-btn--cobalt sales-send-btn"
+                aria-label="Enviar mensaje">
+                <span>Enviar</span>
+                <i data-lucide="send" class="icon-xs"></i>
+              </button>
+            </form>
+
+            <!-- Subtle Transparency & Conversion Footer -->
+            <div class="sales-chat-footer">
+              <div class="sales-footer-stats">
+                <span>LATENCIA: <strong id="chat-latency-val">—</strong></span>
+                <span class="footer-sep">·</span>
+                <span>MOTOR: <strong id="chat-model-val">Gemini Live</strong></span>
+                <span class="footer-sep">·</span>
+                <span>CUPO: <strong id="chat-quota-val">4 / 4</strong></span>
+              </div>
+              <button type="button" class="sales-footer-cta" onclick="goToContactWithSummary('chatbots')">
+                <span>¿Quiere este agente en su negocio o WhatsApp?</span>
+                <i data-lucide="arrow-up-right" class="icon-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: 5 PILLARS EDITORIAL SPEC SHEET (SHARED TAB INDICATOR)
+         ================================================================= -->
+    <section id="arquitectura" class="editorial-section editorial-section--ivory">
+      <div class="editorial-frame">
+        <div class="section-folio">
+          <span class="folio-num">02</span>
+          <div class="folio-heading-block">
+            <span class="mono-kicker">ARQUITECTURA DE SERVICIOS · 5 PILARES</span>
+            <h2 class="section-headline clip-heading">
+              QuimbAI frente al modelo <em class="serif-accent">tradicional.</em>
+            </h2>
+          </div>
+          <p class="folio-aside">
+            Explore cada pilar para revisar la especificación técnica, el impacto medible y lo que cambia frente a
+            proveedores convencionales.
+          </p>
+        </div>
+
+        <!-- Shared Layout Tab Bar -->
+        <div class="pillar-tabs-shell">
+          <div class="pillar-tabs" id="pillar-tabs" role="tablist" aria-label="Cinco pilares QuimbAI">
+            <div class="pillar-active-bg" id="pillar-indicator" aria-hidden="true"></div>
+            <button type="button" class="pillar-tab active" role="tab" aria-selected="true" data-piece="chatbots"
+              onclick="selectPuzzlePiece('chatbots')">
+              <span class="tab-idx">01</span> Agentes IA &amp; RAG
+            </button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-piece="itsm"
+              onclick="selectPuzzlePiece('itsm')">
+              <span class="tab-idx">02</span> Automatización ITSM
+            </button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-piece="itam"
+              onclick="selectPuzzlePiece('itam')">
+              <span class="tab-idx">03</span> Control ITAM
+            </button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-piece="datos"
+              onclick="selectPuzzlePiece('datos')">
+              <span class="tab-idx">04</span> Analítica &amp; BI
+            </button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-piece="auditoria"
+              onclick="selectPuzzlePiece('auditoria')">
+              <span class="tab-idx">05</span> Auditoría &amp; Seguridad
+            </button>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="servicio">Servicio de Interés</label>
-          <select id="servicio" required>
-            <option value="" disabled selected>Selecciona una solución...</option>
-            <option value="Automatización de Procesos y Flujos">Automatización de Procesos y Flujos</option>
-            <option value="Chatbot / Agente IA (WhatsApp, Telegram, Web)">Chatbot / Agente IA (WhatsApp, Telegram, Web)</option>
-            <option value="Análisis de Datos y Tableros Power BI">Análisis de Datos y Tableros Power BI</option>
-            <option value="Solución Integral (Chatbot + Automatización + Datos)">Solución Integral (Chatbot + Automatización + Datos)</option>
-          </select>
+        <!-- Editorial Spec Viewer (Clip-path Reveal Transition on Switch) -->
+        <div class="spec-sheet" id="puzzle-detail-card">
+          <!-- Injected cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: 4-CHAPTER OFFSET METHODOLOGY (SCRUBBED PROGRESS RULER)
+         ================================================================= -->
+    <section id="capitulos" class="editorial-section">
+      <div class="editorial-frame">
+        <div class="section-folio">
+          <span class="folio-num">03</span>
+          <div class="folio-heading-block">
+            <span class="mono-kicker">METODOLOGÍA DE DESPLIEGUE</span>
+            <h2 class="section-headline clip-heading">
+              Cuatro capítulos hacia la <em class="serif-accent">autonomía.</em>
+            </h2>
+          </div>
+          <p class="folio-aside">
+            Implementación incremental sobre su infraestructura actual, con entregas verificables cada semana.
+          </p>
         </div>
 
-        <div class="form-group">
-          <label for="mensaje">Cuéntanos brevemente tu necesidad</label>
-          <textarea id="mensaje" rows="3" placeholder="Ej. Queremos automatizar el agendamiento por WhatsApp y ver los indicadores en Power BI..." required></textarea>
+        <!-- Scrubbed Editorial Ruler -->
+        <div class="chapter-ruler" aria-hidden="true">
+          <div class="chapter-ruler-fill" id="timeline-progress"></div>
         </div>
 
-        <button type="submit" class="btn btn-gold btn-submit">
-          💬 Iniciar conversación por WhatsApp
-        </button>
-      </form>
+        <!-- Staggered Asymmetric Offset Grid -->
+        <div class="chapters-grid">
+          <article class="chapter-card chapter-card--a">
+            <div class="chapter-rule"></div>
+            <div class="chapter-meta">
+              <span class="chapter-num">CAP. 01</span>
+              <span class="chapter-phase">SEMANA 1</span>
+            </div>
+            <h3>Diagnóstico y Descubrimiento</h3>
+            <p>
+              Auditamos flujos de soporte, volumen de tickets repetitivos, licencias activas y las APIs donde vive el
+              conocimiento real de su empresa.
+            </p>
+          </article>
+
+          <article class="chapter-card chapter-card--b">
+            <div class="chapter-rule"></div>
+            <div class="chapter-meta">
+              <span class="chapter-num">CAP. 02</span>
+              <span class="chapter-phase">SEMANA 2</span>
+            </div>
+            <h3>Agentes RAG &amp; Flujos ITSM</h3>
+            <p>
+              Indexamos manuales oficiales y conectamos los agentes con Jira, ServiceNow, Entra ID o WhatsApp para
+              auto-resolver el frente Nivel 1.
+            </p>
+          </article>
+
+          <article class="chapter-card chapter-card--c">
+            <div class="chapter-rule"></div>
+            <div class="chapter-meta">
+              <span class="chapter-num">CAP. 03</span>
+              <span class="chapter-phase">SEMANA 3</span>
+            </div>
+            <h3>Control y Auditoría ITAM</h3>
+            <p>
+              Desplegamos inventario continuo de hardware y suscripciones Cloud (M365, Adobe, SaaS) para erradicar
+              licencias ociosas y brechas de acceso.
+            </p>
+          </article>
+
+          <article class="chapter-card chapter-card--d">
+            <div class="chapter-rule"></div>
+            <div class="chapter-meta">
+              <span class="chapter-num">CAP. 04</span>
+              <span class="chapter-phase">CONTINUO</span>
+            </div>
+            <h3>Telemetría &amp; Mejora Viva</h3>
+            <p>
+              Entregamos tableros ejecutivos de SLA, MTTR y ahorro financiero real, ajustando playbooks a medida que
+              crece su operación.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6: INVERTED INK CLOSING SHEET (REAL LEAD CAPTURE)
+         ================================================================= -->
+    <section id="contacto" class="ink-sheet-section">
+      <div class="editorial-frame">
+        <div class="contact-editorial-grid">
+          <div class="contact-manifesto">
+            <span class="mono-kicker mono-kicker--brass">FOLIO 04 · CONSULTORÍA DIRECTA</span>
+            <h2 class="ink-headline clip-heading">
+              Diseñemos su primer agente <em class="serif-accent serif-accent--brass">en producción.</em>
+            </h2>
+            <p class="ink-lead">
+              Cuéntenos qué herramientas usa hoy y qué proceso le quita más horas a su equipo. Le preparamos un
+              diagnóstico técnico y demostración adaptada sin costo.
+            </p>
+
+            <ul class="ink-checklist">
+              <li>
+                <span class="check-index">01</span>
+                <span>Dimensionamiento operativo inicial y estimación de ahorro sin compromiso.</span>
+              </li>
+              <li>
+                <span class="check-index">02</span>
+                <span>Integración sobre Jira, ServiceNow, M365, WhatsApp, Telegram y APIs corporativas.</span>
+              </li>
+              <li>
+                <span class="check-index">03</span>
+                <span>Despliegue en nube privada o servidor propio (On-Premise) con control total de datos.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-form-panel">
+            <form id="contact-form" class="editorial-form" onsubmit="event.preventDefault(); handleFormSubmit();">
+              <div class="efield">
+                <label for="name" class="efield-label">NOMBRE COMPLETO</label>
+                <input type="text" id="name" required class="efield-input" placeholder="Ej. Javier Romero">
+              </div>
+
+              <div class="efield">
+                <label for="email" class="efield-label">CORREO CORPORATIVO</label>
+                <input type="email" id="email" required class="efield-input" placeholder="jromero@empresa.com">
+              </div>
+
+              <div class="efield">
+                <label for="phone" class="efield-label">TELÉFONO / WHATSAPP</label>
+                <div class="efield-phone-group">
+                  <select id="phone-code" class="efield-input efield-select efield-code" aria-label="Indicativo de país">
+                    <option value="+57" selected>🇨🇴 CO +57</option>
+                    <option value="+52">🇲🇽 MX +52</option>
+                    <option value="+1">🇺🇸 US/CA +1</option>
+                    <option value="+34">🇪🇸 ES +34</option>
+                    <option value="+54">🇦🇷 AR +54</option>
+                    <option value="+56">🇨🇱 CL +56</option>
+                    <option value="+51">🇵🇪 PE +51</option>
+                    <option value="+593">🇪🇨 EC +593</option>
+                    <option value="+58">🇻🇪 VE +58</option>
+                    <option value="+507">🇵🇦 PA +507</option>
+                    <option value="+506">🇨🇷 CR +506</option>
+                    <option value="+1809">🇩🇴 DO +1-809</option>
+                    <option value="+502">🇬🇹 GT +502</option>
+                    <option value="+504">🇭🇳 HN +504</option>
+                    <option value="+503">🇸🇻 SV +503</option>
+                    <option value="+505">🇳🇮 NI +505</option>
+                    <option value="+591">🇧🇴 BO +591</option>
+                    <option value="+595">🇵🇾 PY +595</option>
+                    <option value="+598">🇺🇾 UY +598</option>
+                    <option value="+55">🇧🇷 BR +55</option>
+                    <option value="+44">🇬🇧 UK +44</option>
+                    <option value="+49">🇩🇪 DE +49</option>
+                    <option value="+33">🇫🇷 FR +33</option>
+                    <option value="+39">🇮🇹 IT +39</option>
+                    <option value="+351">🇵🇹 PT +351</option>
+                  </select>
+                  <input type="tel" id="phone" required class="efield-input" placeholder="300 123 4567" autocomplete="tel-national">
+                </div>
+              </div>
+
+              <div class="efield">
+                <label for="interest" class="efield-label">SOLUCIÓN PRIORITARIA</label>
+                <select id="interest" class="efield-input efield-select">
+                  <option value="chatbots">Chatbots y Agentes de IA Empresariales</option>
+                  <option value="itsm">Automatización ITSM y Soporte Técnico</option>
+                  <option value="itam">Gestión de Activos TI (ITAM) y Licenciamiento</option>
+                  <option value="datos">Análisis de Datos &amp; Dashboards BI</option>
+                  <option value="integral">Solución Integral de Operaciones TI</option>
+                </select>
+              </div>
+
+              <div class="efield">
+                <label for="notes" class="efield-label">ENTORNO ACTUAL O RETO A AUTOMATIZAR</label>
+                <textarea id="notes" rows="3" class="efield-input efield-textarea"
+                  placeholder="Ej. Usamos Jira + Microsoft 365 y queremos automatizar tickets repetitivos y atención por WhatsApp..."></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" class="ink-btn ink-btn--brass ink-btn--full">
+                <span>Solicitar Diagnóstico y Demo</span>
+                <i data-lucide="arrow-up-right" class="icon-sm"></i>
+              </button>
+
+              <div id="form-msg" class="editorial-feedback hidden" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       EDITORIAL COLOPHON (FOOTER)
+       ================================================================= -->
+  <footer class="colophon">
+    <div class="editorial-frame colophon-top">
+      <div class="colophon-brand">
+        <img src="assets/logo-white.png" alt="QuimbAI" class="colophon-logo">
+        <p>
+          Despacho de ingeniería en agentes de IA, automatización ITSM, control ITAM y analítica operativa.
+        </p>
+      </div>
+
+      <div class="colophon-links">
+        <div class="colophon-col">
+          <span class="mono-kicker mono-kicker--brass">ÍNDICE</span>
+          <a href="#laboratorio">Laboratorio IA</a>
+          <a href="#arquitectura">Cinco Pilares</a>
+          <a href="#capitulos">Metodología</a>
+          <a href="#contacto">Diagnóstico</a>
+        </div>
+        <div class="colophon-col">
+          <span class="mono-kicker mono-kicker--brass">CONTACTO</span>
+          <a href="#contacto">contacto@quimbai.com</a>
+          <span>Cloud &amp; On-Premise</span>
+          <span>ITIL v4 · ISO 27001 Ready</span>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer>
-<div class="logo" style="justify-content: center;">
-  <svg width="140" height="36" viewBox="0 0 380 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="goldGradFooter" x1="255" y1="15" x2="365" y2="80" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#E5C158"/>
-        <stop offset="50%" stop-color="#D4AF37"/>
-        <stop offset="100%" stop-color="#B58E22"/>
-      </linearGradient>
-    </defs>
-    <path d="M44 16H64C76.1503 16 86 25.8497 86 38V54C86 66.1503 76.1503 76 64 76H44C31.8497 76 22 66.1503 22 54V38C22 25.8497 31.8497 16 44 16Z" stroke="#3B82F6" stroke-width="9.5"/>
-    <path d="M62 63L84 84" stroke="#3B82F6" stroke-width="9.5" stroke-linecap="round"/>
-    <path d="M103 34V58C103 67.9411 111.059 76 121 76H126C135.941 76 144 67.9411 144 58V34" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"/>
-    <circle cx="163" cy="18" r="5.5" fill="#3B82F6"/>
-    <path d="M163 34V76" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"/>
-    <path d="M183 76V48C183 40.268 189.268 34 197 34H201C208.732 34 215 40.268 215 48V76M215 48C215 40.268 221.268 34 229 34H233C240.732 34 247 40.268 247 48V76" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"/>
-    <path d="M266 15V76M266 48C266 40.268 272.268 34 280 34H290C298.837 34 306 41.1634 306 50V60C306 68.8366 298.837 76 290 76H266" stroke="#3B82F6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M312 76L334 18C335.5 14 341 14 342.5 18L364 76" stroke="url(#goldGradFooter)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M316 58C332 58 348 53 368 41" stroke="url(#goldGradFooter)" stroke-width="8" stroke-linecap="round"/>
-    <path d="M373 16V76" stroke="url(#goldGradFooter)" stroke-width="9.5" stroke-linecap="round"/>
-  </svg>
-</div>
-    <p>© 2026 QuimbAI — Automatización, Chatbots e Inteligencia de Datos. Todos los derechos reservados.</p>
+    <div class="editorial-frame colophon-bottom">
+      <span>© <span id="current-year">2026</span> QuimbAI Technologies. Todos los derechos reservados.</span>
+      <span class="colophon-tech">EDICIÓN CINÉTICA · SERVIDO EN VIVO CON GEMINI API</span>
+    </div>
   </footer>
 
-  <!-- Script de envío a WhatsApp -->
-  <script>
-    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      // REEMPLAZA ESTE NÚMERO CON TU WHATSAPP REAL (código país 57 + número)
-      const telefonoWhatsApp = "573013410766";
-
-      const nombre = document.getElementById('nombre').value.trim();
-      const correo = document.getElementById('correo').value.trim();
-      const servicio = document.getElementById('servicio').value;
-      const mensaje = document.getElementById('mensaje').value.trim();
-
-      const texto = `Hola *QuimbAI*, me gustaría cotizar una solución:\n\n` +
-                    `👤 *Nombre/Empresa:* ${nombre}\n` +
-                    `📧 *Correo:* ${correo}\n` +
-                    `🚀 *Servicio:* ${servicio}\n` +
-                    `📝 *Detalle:* ${mensaje}`;
-
-      const url = `https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(texto)}`;
-      window.open(url, '_blank');
-    });
-  </script>
-
+  <!-- Editorial Motion Engine & Live API -->
+  <script src="js/app.js?v=20261209c" defer></script>
 </body>
+
 </html>
