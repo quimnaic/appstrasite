@@ -42,7 +42,7 @@
 
   /* Layout */
   --frame-max: 1320px;
-  --masthead-h: 72px;
+  --masthead-h: 78px;
   --radius-sharp: 2px;
 
   /* Motion Physics by Role */
@@ -293,10 +293,18 @@ button, input, select, textarea {
   align-items: center;
 }
 
+.brand-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
 .brand-logo-img {
-  height: 30px;
+  height: 42px;
   width: auto;
+  max-width: none;
   object-fit: contain;
+  display: block;
 }
 
 .masthead-issue {
@@ -1518,6 +1526,10 @@ button, input, select, textarea {
 }
 
 @media (max-width: 520px) {
+  .brand-logo-img {
+    height: 34px;
+  }
+
   .efield-phone-group {
     grid-template-columns: 132px minmax(0, 1fr);
   }
@@ -1557,8 +1569,10 @@ button, input, select, textarea {
 }
 
 .colophon-logo {
-  height: 30px;
-  margin-bottom: 0.9rem;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 1rem;
 }
 
 .colophon-brand p {
